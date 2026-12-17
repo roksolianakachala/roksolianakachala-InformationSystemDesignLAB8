@@ -163,12 +163,12 @@ workspace "ForestFire Monitor" "Модель C4 інформаційної си�
 
     container ffm "Containers" "Рівень 2. Діаграма контейнерів ForestFire Monitor" {
       include *
-      autoLayout tb
+      // розташування задано вручну в редакторі Structurizr (зберігається у workspace.json)
     }
 
     component worker "ComponentsWorker" "Рівень 3. Діаграма компонентів контейнера «Сервіс збору даних і прогнозування»" {
       include *
-      autoLayout tb
+      // розташування задано вручну в редакторі Structurizr (зберігається у workspace.json)
     }
 
     component api "ComponentsAPI" "Рівень 3. Діаграма компонентів контейнера «ForestFire API»" {

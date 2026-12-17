@@ -3,7 +3,9 @@
   "description" : "Модель C4 інформаційної системи моніторингу лісових територій та прогнозування ризику виникнення пожеж (ЛР № 8, Качала Р. М., ОІ-34)",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedDate" : "2026-12-17T12:05:06Z",
+  "lastModifiedAgent" : "structurizr/diagrams/f191ed0b-630e-4675-a393-aae18e54b836",
+  "lastModifiedDate" : "2026-12-17T18:55:04Z",
+  "lastModifiedUser" : "919276806",
   "model" : {
     "deploymentNodes" : [ {
       "containerInstances" : [ {
@@ -37,7 +39,7 @@
       "instances" : "1",
       "name" : "Пристрій користувача",
       "properties" : {
-        "structurizr.dsl.identifier" : "ef92c3cc-0e32-4188-b96f-54b0f4158f99"
+        "structurizr.dsl.identifier" : "3dcb9f73-fb57-4bb2-abfd-09a17c02fe5e"
       },
       "tags" : "Element,Deployment Node",
       "technology" : "ПК, ноутбук або планшет; сучасний веб-браузер"
@@ -68,7 +70,7 @@
           "instances" : "1",
           "name" : "Docker-контейнер forestfire-api",
           "properties" : {
-            "structurizr.dsl.identifier" : "ce9729d5-8a6b-4cb1-bb8e-abbbd73adeeb"
+            "structurizr.dsl.identifier" : "dc2e1f2e-78af-44bd-b00a-e090a218b199"
           },
           "tags" : "Element,Deployment Node",
           "technology" : "python:3.12-slim, Uvicorn"
@@ -97,7 +99,7 @@
           "instances" : "1",
           "name" : "Docker-контейнер forestfire-worker",
           "properties" : {
-            "structurizr.dsl.identifier" : "bc92ccaf-fcf9-415e-a506-9b2989a035f4"
+            "structurizr.dsl.identifier" : "3f18c8fe-3b7d-4559-95e0-8b22a766ca69"
           },
           "tags" : "Element,Deployment Node",
           "technology" : "python:3.12-slim"
@@ -127,7 +129,7 @@
         "instances" : "1",
         "name" : "Сервер застосунків",
         "properties" : {
-          "structurizr.dsl.identifier" : "153d4703-c6a1-4a91-ac62-cea7c4f6bd8f"
+          "structurizr.dsl.identifier" : "1b0194a1-aa02-4610-8fa4-8b52827e4e41"
         },
         "tags" : "Element,Deployment Node",
         "technology" : "Ubuntu Server 24.04 LTS, Docker Engine"
@@ -149,7 +151,7 @@
           "instances" : "1",
           "name" : "СУБД",
           "properties" : {
-            "structurizr.dsl.identifier" : "91e81f1c-f2cf-4973-88c5-352448e29acb"
+            "structurizr.dsl.identifier" : "d6f4103a-c24c-461d-b361-51c4de8bf6ac"
           },
           "tags" : "Element,Deployment Node",
           "technology" : "MySQL Server 8.4 LTS"
@@ -160,7 +162,7 @@
         "instances" : "1",
         "name" : "Сервер бази даних",
         "properties" : {
-          "structurizr.dsl.identifier" : "4e207868-2d0d-4b7f-ab6b-6af7d5c2bb9f"
+          "structurizr.dsl.identifier" : "51ecc49f-deb1-4dba-9718-8061f0403ddc"
         },
         "tags" : "Element,Deployment Node",
         "technology" : "Ubuntu Server 24.04 LTS"
@@ -171,7 +173,7 @@
       "instances" : "1",
       "name" : "Серверна інфраструктура лісового господарства",
       "properties" : {
-        "structurizr.dsl.identifier" : "3123a591-edab-48da-916b-d8522a2d9fe8"
+        "structurizr.dsl.identifier" : "c30453fc-763c-4e74-8d39-adb846cc5f39"
       },
       "tags" : "Element,Deployment Node",
       "technology" : "Захищена мережа організації"
@@ -962,82 +964,79 @@
   },
   "name" : "ForestFire Monitor",
   "properties" : {
-    "structurizr.inspection.error" : "38",
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.error" : "38",
     "structurizr.inspection.warning" : "0"
   },
   "views" : {
     "componentViews" : [ {
-      "automaticLayout" : {
-        "edgeSeparation" : 50,
-        "nodeSeparation" : 50,
-        "rankDirection" : "TopBottom",
-        "rankSeparation" : 100,
-        "vertices" : true
-      },
       "containerId" : "24",
       "description" : "Рівень 3. Діаграма компонентів контейнера «Сервіс збору даних і прогнозування»",
+      "dimensions" : {
+        "height" : 3950,
+        "width" : 4510
+      },
       "elements" : [ {
         "id" : "5",
-        "x" : 0,
-        "y" : 0
+        "x" : 1500,
+        "y" : 3400
       }, {
         "id" : "6",
-        "x" : 0,
-        "y" : 0
+        "x" : 900,
+        "y" : 3400
       }, {
         "id" : "7",
-        "x" : 0,
-        "y" : 0
+        "x" : 3300,
+        "y" : 3400
       }, {
         "id" : "8",
-        "x" : 0,
-        "y" : 0
+        "x" : 2700,
+        "y" : 3400
       }, {
         "id" : "25",
-        "x" : 0,
-        "y" : 0
+        "x" : 1700,
+        "y" : 350
       }, {
         "id" : "26",
-        "x" : 0,
-        "y" : 0
+        "x" : 300,
+        "y" : 1050
       }, {
         "id" : "27",
-        "x" : 0,
-        "y" : 0
+        "x" : 1300,
+        "y" : 1050
       }, {
         "id" : "28",
-        "x" : 0,
-        "y" : 0
+        "x" : 3300,
+        "y" : 1050
       }, {
         "id" : "29",
-        "x" : 0,
-        "y" : 0
+        "x" : 2300,
+        "y" : 1600
       }, {
         "id" : "30",
-        "x" : 0,
-        "y" : 0
+        "x" : 2100,
+        "y" : 2200
       }, {
         "id" : "31",
-        "x" : 0,
-        "y" : 0
+        "x" : 900,
+        "y" : 2200
       }, {
         "id" : "32",
-        "x" : 0,
-        "y" : 0
+        "x" : 1500,
+        "y" : 2200
       }, {
         "id" : "33",
-        "x" : 0,
-        "y" : 0
+        "x" : 3300,
+        "y" : 2200
       }, {
         "id" : "34",
-        "x" : 0,
-        "y" : 0
+        "x" : 2700,
+        "y" : 2200
       }, {
         "id" : "35",
-        "x" : 0,
-        "y" : 0
+        "x" : 2100,
+        "y" : 2800
       } ],
       "externalContainerBoundariesVisible" : false,
       "key" : "ComponentsWorker",
@@ -1184,6 +1183,8 @@
       } ]
     } ],
     "configuration" : {
+      "lastSavedView" : "ComponentsWorker",
+      "metadataSymbols" : "SquareBrackets",
       "styles" : {
         "elements" : [ {
           "shape" : "WebBrowser",
@@ -1227,66 +1228,63 @@
       "terminology" : { }
     },
     "containerViews" : [ {
-      "automaticLayout" : {
-        "edgeSeparation" : 50,
-        "nodeSeparation" : 50,
-        "rankDirection" : "TopBottom",
-        "rankSeparation" : 100,
-        "vertices" : true
-      },
       "description" : "Рівень 2. Діаграма контейнерів ForestFire Monitor",
+      "dimensions" : {
+        "height" : 3400,
+        "width" : 3270
+      },
       "elements" : [ {
         "id" : "1",
-        "x" : 0,
-        "y" : 0
+        "x" : 249,
+        "y" : 100
       }, {
         "id" : "2",
-        "x" : 0,
-        "y" : 0
+        "x" : 849,
+        "y" : 100
       }, {
         "id" : "3",
-        "x" : 0,
-        "y" : 0
+        "x" : 1449,
+        "y" : 100
       }, {
         "id" : "4",
-        "x" : 0,
-        "y" : 0
+        "x" : 2049,
+        "y" : 100
       }, {
         "id" : "5",
-        "x" : 0,
-        "y" : 0
+        "x" : 2650,
+        "y" : 1550
       }, {
         "id" : "6",
-        "x" : 0,
-        "y" : 0
+        "x" : 2650,
+        "y" : 2000
       }, {
         "id" : "7",
-        "x" : 0,
-        "y" : 0
+        "x" : 2650,
+        "y" : 2450
       }, {
         "id" : "8",
-        "x" : 0,
-        "y" : 0
+        "x" : 2650,
+        "y" : 2900
       }, {
         "id" : "9",
-        "x" : 0,
-        "y" : 0
+        "x" : 2650,
+        "y" : 1050
       }, {
         "id" : "11",
-        "x" : 0,
-        "y" : 0
+        "x" : 1149,
+        "y" : 1050
       }, {
         "id" : "12",
-        "x" : 0,
-        "y" : 0
+        "x" : 249,
+        "y" : 1850
       }, {
         "id" : "24",
-        "x" : 0,
-        "y" : 0
+        "x" : 1449,
+        "y" : 1850
       }, {
         "id" : "35",
-        "x" : 0,
-        "y" : 0
+        "x" : 849,
+        "y" : 2750
       } ],
       "externalSoftwareSystemBoundariesVisible" : false,
       "key" : "Containers",
