@@ -1,0 +1,163 @@
+@startuml
+title <size:24>Component View: ForestFire Monitor - ForestFire API</size>\n<size:24>Рівень 3. Діаграма компонентів контейнера «ForestFire API»</size>
+
+set separator none
+top to bottom direction
+skinparam ranksep 20
+skinparam nodesep 5
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element,Component
+  .Element-RWxlbWVudCxDb21wb25lbnQ= {
+    BackgroundColor: #b7d6f4;
+    LineColor: #8095aa;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #000000;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Browser
+  .Element-RWxlbWVudCxDb250YWluZXIsQnJvd3Nlcg== {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Container,Database
+  .Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2U= {
+    BackgroundColor: #438dd5;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #444444;
+    FontColor: #444444;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+  // ForestFire API
+  .Boundary-Rm9yZXN0RmlyZSBBUEk= {
+    BackgroundColor: #ffffff;
+    LineColor: #2e6295;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+  // ForestFire Monitor
+  .Boundary-Rm9yZXN0RmlyZSBNb25pdG9y {
+    BackgroundColor: #ffffff;
+    LineColor: #0b4884;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+  // Шар застосунку й домену
+  .Group-0KjQsNGAINC30LDRgdGC0L7RgdGD0L3QutGDINC5INC00L7QvNC10L3Rgw== {
+    BackgroundColor: #ffffff;
+    LineColor: #444444;
+    LineStyle: 2-2;
+    LineThickness: 2;
+    FontColor: #444444;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+  // Шар представлення
+  .Group-0KjQsNGAINC/0YDQtdC00YHRgtCw0LLQu9C10L3QvdGP {
+    BackgroundColor: #ffffff;
+    LineColor: #444444;
+    LineStyle: 2-2;
+    LineThickness: 2;
+    FontColor: #444444;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+  // Шар інфраструктури
+  .Group-0KjQsNGAINGW0L3RhNGA0LDRgdGC0YDRg9C60YLRg9GA0Lg= {
+    BackgroundColor: #ffffff;
+    LineColor: #444444;
+    LineStyle: 2-2;
+    LineThickness: 2;
+    FontColor: #444444;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+  }
+</style>
+
+rectangle "ForestFire Monitor\n<size:16>[Software System]</size>" <<Boundary-Rm9yZXN0RmlyZSBNb25pdG9y>> {
+  rectangle "ForestFire API\n<size:16>[Container: Python 3.12, FastAPI]</size>" <<Boundary-Rm9yZXN0RmlyZSBBUEk=>> {
+    rectangle "Шар застосунку й домену" <<Group-0KjQsNGAINC30LDRgdGC0L7RgdGD0L3QutGDINC5INC00L7QvNC10L3Rgw==>> as group4 {
+      rectangle "==Сервіс моніторингу\n<size:16>[Component: Python-модуль]</size>\n\nЗбирає території, останні прогнози, аномалії й час останнього оновлення для карти (QR-01, QR-07)" <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as ForestFireMonitor.ForestFireAPI.Сервісмоніторингу
+      rectangle "==Керування перевірками\n<size:16>[Component: Python-модуль]</size>\n\nСтворює подію перевірки й призначає лісника, повертає призначені перевірки (UC-08, UC-09)" <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as ForestFireMonitor.ForestFireAPI.Керуванняперевірками
+      rectangle "==Керування реєстрацією результату\n<size:16>[Component: Python-модуль]</size>\n\nПеревіряє повноту даних, право лісника й стан завдання (UC-11), створює результат і завершує завдання (UC-10)" <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as ForestFireMonitor.ForestFireAPI.Керуванняреєстрацієюрезультату
+      rectangle "==Сервіс історії\n<size:16>[Component: Python-модуль]</size>\n\nВибирає історію прогнозів і результатів перевірок за період (UC-12)" <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as ForestFireMonitor.ForestFireAPI.Сервісісторії
+      rectangle "==Сервіс адміністрування\n<size:16>[Component: Python-модуль]</size>\n\nКерує обліковими записами, ролями, параметрами джерел (DataSource) і територіями (UC-13…UC-15, QR-06)" <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as ForestFireMonitor.ForestFireAPI.Сервісадміністрування
+    }
+
+    rectangle "Шар представлення" <<Group-0KjQsNGAINC/0YDQtdC00YHRgtCw0LLQu9C10L3QvdGP>> as group5 {
+      rectangle "==Автентифікація та контроль доступу\n<size:16>[Component: FastAPI dependency]</size>\n\nОбробляє вхід (UC-01), перевіряє токен сесії й роль для кожного запиту (QR-03, CON-01)" <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as ForestFireMonitor.ForestFireAPI.Автентифікаціятаконтрольдоступу
+      rectangle "==Контролер моніторингу\n<size:16>[Component: FastAPI router]</size>\n\nЗапити карти, теплових аномалій і попереджень (UC-05…UC-07)" <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as ForestFireMonitor.ForestFireAPI.Контролермоніторингу
+      rectangle "==Контролер перевірок\n<size:16>[Component: FastAPI router]</size>\n\nСтворення подій перевірки, перегляд призначених перевірок, приймання результатів (UC-08…UC-10)" <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as ForestFireMonitor.ForestFireAPI.Контролерперевірок
+      rectangle "==Контролер історії\n<size:16>[Component: FastAPI router]</size>\n\nЗапити історії прогнозів і перевірок за територією та періодом (UC-12)" <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as ForestFireMonitor.ForestFireAPI.Контролерісторії
+      rectangle "==Контролер адміністрування\n<size:16>[Component: FastAPI router]</size>\n\nКористувачі й ролі, джерела даних, довідник територій (UC-13…UC-15)" <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as ForestFireMonitor.ForestFireAPI.Контролерадміністрування
+    }
+
+    rectangle "Шар інфраструктури" <<Group-0KjQsNGAINGW0L3RhNGA0LDRgdGC0YDRg9C60YLRg9GA0Lg=>> as group6 {
+      rectangle "==Репозиторії MySQL (API)\n<size:16>[Component: SQLAlchemy 2]</size>\n\nРеалізують ІРепозиторійЗавдань та репозиторії користувачів, сесій, територій, прогнозів, попереджень і журналу аудиту (патерн Repository)" <<Element-RWxlbWVudCxDb21wb25lbnQ=>> as ForestFireMonitor.ForestFireAPI.РепозиторіїMySQLAPI
+    }
+
+  }
+
+  rectangle "==Веб-застосунок\n<size:16>[Container: TypeScript, React, Leaflet (SPA)]</size>\n\nІнтерфейс для всіх ролей: карта ризику й аномалій, попередження, події перевірки, реєстрація результатів, історія, адміністрування" <<Element-RWxlbWVudCxDb250YWluZXIsQnJvd3Nlcg==>> as ForestFireMonitor.Вебзастосунок
+  database "==База даних ForestFire (mydb)\n<size:16>[Container: MySQL Server 8.4]</size>\n\nСхема mydb ЛР № 4 (13 таблиць): користувачі й сесії, території, джерела, метеодані, аномалії, прогнози, попередження, перевірки, аудит" <<Element-RWxlbWVudCxDb250YWluZXIsRGF0YWJhc2U=>> as ForestFireMonitor.БазаданихForestFiremydb
+}
+
+ForestFireMonitor.Вебзастосунок --> ForestFireMonitor.ForestFireAPI.Автентифікаціятаконтрольдоступу <<Relationship-UmVsYXRpb25zaGlw>> : "Надсилає запити з токеном сесії\n<size:16>[JSON/HTTPS]</size>"
+ForestFireMonitor.ForestFireAPI.Автентифікаціятаконтрольдоступу --> ForestFireMonitor.ForestFireAPI.Контролермоніторингу <<Relationship-UmVsYXRpb25zaGlw>> : "Передає дозволений запит"
+ForestFireMonitor.ForestFireAPI.Автентифікаціятаконтрольдоступу --> ForestFireMonitor.ForestFireAPI.Контролерперевірок <<Relationship-UmVsYXRpb25zaGlw>> : "Передає дозволений запит"
+ForestFireMonitor.ForestFireAPI.Автентифікаціятаконтрольдоступу --> ForestFireMonitor.ForestFireAPI.Контролерісторії <<Relationship-UmVsYXRpb25zaGlw>> : "Передає дозволений запит"
+ForestFireMonitor.ForestFireAPI.Автентифікаціятаконтрольдоступу --> ForestFireMonitor.ForestFireAPI.Контролерадміністрування <<Relationship-UmVsYXRpb25zaGlw>> : "Передає запит адміністратора"
+ForestFireMonitor.ForestFireAPI.Автентифікаціятаконтрольдоступу --> ForestFireMonitor.ForestFireAPI.РепозиторіїMySQLAPI <<Relationship-UmVsYXRpb25zaGlw>> : "Перевіряє облікові дані й сесію"
+ForestFireMonitor.ForestFireAPI.Контролермоніторингу --> ForestFireMonitor.ForestFireAPI.Сервісмоніторингу <<Relationship-UmVsYXRpb25zaGlw>> : "Запитує дані карти й попередження"
+ForestFireMonitor.ForestFireAPI.Контролерперевірок --> ForestFireMonitor.ForestFireAPI.Керуванняперевірками <<Relationship-UmVsYXRpb25zaGlw>> : "Створює подію або отримує призначені перевірки"
+ForestFireMonitor.ForestFireAPI.Контролерперевірок --> ForestFireMonitor.ForestFireAPI.Керуванняреєстрацієюрезультату <<Relationship-UmVsYXRpb25zaGlw>> : "Передає результат перевірки"
+ForestFireMonitor.ForestFireAPI.Контролерісторії --> ForestFireMonitor.ForestFireAPI.Сервісісторії <<Relationship-UmVsYXRpb25zaGlw>> : "Запитує історію"
+ForestFireMonitor.ForestFireAPI.Контролерадміністрування --> ForestFireMonitor.ForestFireAPI.Сервісадміністрування <<Relationship-UmVsYXRpb25zaGlw>> : "Передає адміністративну дію"
+ForestFireMonitor.ForestFireAPI.Сервісмоніторингу --> ForestFireMonitor.ForestFireAPI.РепозиторіїMySQLAPI <<Relationship-UmVsYXRpb25zaGlw>> : "Читає території, прогнози, аномалії, час оновлення"
+ForestFireMonitor.ForestFireAPI.Керуванняперевірками --> ForestFireMonitor.ForestFireAPI.РепозиторіїMySQLAPI <<Relationship-UmVsYXRpb25zaGlw>> : "Зберігає подію, читає призначені перевірки"
+ForestFireMonitor.ForestFireAPI.Керуванняреєстрацієюрезультату --> ForestFireMonitor.ForestFireAPI.РепозиторіїMySQLAPI <<Relationship-UmVsYXRpb25zaGlw>> : "Знаходить завдання, зберігає результат і статус"
+ForestFireMonitor.ForestFireAPI.Сервісісторії --> ForestFireMonitor.ForestFireAPI.РепозиторіїMySQLAPI <<Relationship-UmVsYXRpb25zaGlw>> : "Читає історію прогнозів і перевірок"
+ForestFireMonitor.ForestFireAPI.Сервісадміністрування --> ForestFireMonitor.ForestFireAPI.РепозиторіїMySQLAPI <<Relationship-UmVsYXRpb25zaGlw>> : "Зберігає користувачів, джерела й території"
+ForestFireMonitor.ForestFireAPI.РепозиторіїMySQLAPI --> ForestFireMonitor.БазаданихForestFiremydb <<Relationship-UmVsYXRpb25zaGlw>> : "Читає й записує дані\n<size:16>[SQL/TCP]</size>"
+
+@enduml

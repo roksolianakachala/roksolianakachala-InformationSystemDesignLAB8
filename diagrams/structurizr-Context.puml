@@ -1,0 +1,83 @@
+@startuml
+title <size:24>System Context View: ForestFire Monitor</size>\n<size:24>Рівень 1. Діаграма системного контексту ForestFire Monitor</size>
+
+set separator none
+top to bottom direction
+skinparam ranksep 20
+skinparam nodesep 5
+hide stereotype
+
+<style>
+  root {
+    BackgroundColor: #ffffff;
+    FontColor: #444444;
+  }
+  // Element,Person
+  .Element-RWxlbWVudCxQZXJzb24= {
+    BackgroundColor: #08427b;
+    LineColor: #052e56;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Software System
+  .Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0= {
+    BackgroundColor: #1168bd;
+    LineColor: #0b4884;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Element,Software System,External
+  .Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw= {
+    BackgroundColor: #8b8b8b;
+    LineColor: #616161;
+    LineStyle: 0;
+    LineThickness: 2;
+    FontColor: #ffffff;
+    FontSize: 24;
+    HorizontalAlignment: center;
+    Shadowing: 0;
+    MaximumWidth: 450;
+  }
+  // Relationship
+  .Relationship-UmVsYXRpb25zaGlw {
+    LineThickness: 2;
+    LineStyle: 10-10;
+    LineColor: #444444;
+    FontColor: #444444;
+    FontSize: 24;
+    MaximumWidth: 200;
+  }
+</style>
+
+person "==Оператор моніторингу\n<size:16>[Person]</size>\n\nКонтролює ризик і аномалії на карті, отримує попередження, створює події перевірки (UC-01, UC-05…UC-08)" <<Element-RWxlbWVudCxQZXJzb24=>> as Оператормоніторингу
+rectangle "==ForestFire Monitor\n<size:16>[Software System]</size>\n\nМоніторинг лісових територій, прогнозування пожежного ризику, попередження, організація перевірок та історія результатів" <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0=>> as ForestFireMonitor
+person "==Лісник\n<size:16>[Person]</size>\n\nПереглядає призначені перевірки та реєструє результати обстеження закріплених територій (UC-01, UC-05, UC-09…UC-11)" <<Element-RWxlbWVudCxQZXJzb24=>> as Лісник
+person "==Еколог-аналітик\n<size:16>[Person]</size>\n\nАналізує історію прогнозів пожежного ризику та результатів перевірок за територією й періодом (UC-01, UC-05, UC-12)" <<Element-RWxlbWVudCxQZXJzb24=>> as Екологаналітик
+person "==Адміністратор\n<size:16>[Person]</size>\n\nКерує обліковими записами й ролями, підключеннями до джерел даних і довідником територій (UC-01, UC-05, UC-13…UC-15)" <<Element-RWxlbWVudCxQZXJzb24=>> as Адміністратор
+rectangle "==NASA POWER\n<size:16>[Software System]</size>\n\nНадає метеорологічні показники за координатами: температуру, вологість, швидкість вітру, опади (ES-01)" <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as NASAPOWER
+rectangle "==NASA FIRMS\n<size:16>[Software System]</size>\n\nНадає супутникові дані про теплові аномалії та активні осередки пожеж (ES-02)" <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as NASAFIRMS
+rectangle "==Джерело історичних даних\n<size:16>[Software System]</size>\n\nНадає архівні метеорологічні дані за попередні періоди для прогнозування ризику (актор UC-04)" <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as Джерелоісторичнихданих
+rectangle "==Поштовий сервіс\n<size:16>[Software System]</size>\n\nДоставляє попередження оператору моніторингу та іншим користувачам електронною поштою (канал «email» таблиці AlertRecipient)" <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as Поштовийсервіс
+rectangle "==Картографічний сервіс OpenStreetMap\n<size:16>[Software System]</size>\n\nНадає базові шари (тайли) карти для відображення територій" <<Element-RWxlbWVudCxTb2Z0d2FyZSBTeXN0ZW0sRXh0ZXJuYWw=>> as КартографічнийсервісOpenStreetMap
+
+Оператормоніторингу --> ForestFireMonitor <<Relationship-UmVsYXRpb25zaGlw>> : "Переглядає карту ризику й аномалій, отримує попередження, створює події перевірки"
+Лісник --> ForestFireMonitor <<Relationship-UmVsYXRpb25zaGlw>> : "Переглядає призначені перевірки й реєструє їх результати"
+Екологаналітик --> ForestFireMonitor <<Relationship-UmVsYXRpb25zaGlw>> : "Переглядає історію прогнозів і результатів перевірок"
+Адміністратор --> ForestFireMonitor <<Relationship-UmVsYXRpb25zaGlw>> : "Керує користувачами, джерелами даних і довідником територій"
+ForestFireMonitor --> NASAPOWER <<Relationship-UmVsYXRpb25zaGlw>> : "Отримує метеорологічні дані для контрольованих територій"
+ForestFireMonitor --> NASAFIRMS <<Relationship-UmVsYXRpb25zaGlw>> : "Отримує дані про теплові аномалії"
+ForestFireMonitor --> Джерелоісторичнихданих <<Relationship-UmVsYXRpb25zaGlw>> : "Отримує архівні метеодані для прогнозування"
+ForestFireMonitor --> Поштовийсервіс <<Relationship-UmVsYXRpb25zaGlw>> : "Надсилає попередження електронною поштою"
+ForestFireMonitor --> КартографічнийсервісOpenStreetMap <<Relationship-UmVsYXRpb25zaGlw>> : "Отримує базові шари карти"
+
+@enduml

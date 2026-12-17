@@ -1,0 +1,6 @@
+# Program files (too big / not part of the model)
+structurizr.war
+jdk/
+data/.structurizr/
+data/*.bak
+diagrams/png/crop/

@@ -1,0 +1,1539 @@
+{
+  "configuration" : { },
+  "description" : "Модель C4 інформаційної системи моніторингу лісових територій та прогнозування ризику виникнення пожеж (ЛР № 8, Качала Р. М., ОІ-34)",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedDate" : "2026-12-17T12:05:06Z",
+  "model" : {
+    "deploymentNodes" : [ {
+      "containerInstances" : [ {
+        "containerId" : "11",
+        "environment" : "Production",
+        "id" : "93",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "webInst"
+        },
+        "relationships" : [ {
+          "description" : "Викликає REST API з токеном сесії",
+          "destinationId" : "98",
+          "id" : "99",
+          "linkedRelationshipId" : "49",
+          "sourceId" : "93",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Завантажує SPA й надсилає запити до API",
+          "destinationId" : "96",
+          "id" : "107",
+          "sourceId" : "93",
+          "tags" : "Relationship",
+          "technology" : "HTTPS, порт 443"
+        } ],
+        "tags" : "Container Instance"
+      } ],
+      "description" : "Робоче місце користувача будь-якої ролі",
+      "environment" : "Production",
+      "id" : "92",
+      "instances" : "1",
+      "name" : "Пристрій користувача",
+      "properties" : {
+        "structurizr.dsl.identifier" : "ef92c3cc-0e32-4188-b96f-54b0f4158f99"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "ПК, ноутбук або планшет; сучасний веб-браузер"
+    }, {
+      "children" : [ {
+        "children" : [ {
+          "containerInstances" : [ {
+            "containerId" : "12",
+            "environment" : "Production",
+            "id" : "98",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "apiInst"
+            },
+            "relationships" : [ {
+              "description" : "Читає й записує дані прецедентів, сесії та журнал аудиту",
+              "destinationId" : "104",
+              "id" : "105",
+              "linkedRelationshipId" : "51",
+              "sourceId" : "98",
+              "technology" : "SQL/TCP"
+            } ],
+            "tags" : "Container Instance"
+          } ],
+          "description" : "Автоматичний перезапуск після збою (restart: always)",
+          "environment" : "Production",
+          "id" : "97",
+          "instances" : "1",
+          "name" : "Docker-контейнер forestfire-api",
+          "properties" : {
+            "structurizr.dsl.identifier" : "ce9729d5-8a6b-4cb1-bb8e-abbbd73adeeb"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "python:3.12-slim, Uvicorn"
+        }, {
+          "containerInstances" : [ {
+            "containerId" : "24",
+            "environment" : "Production",
+            "id" : "101",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "workerInst"
+            },
+            "relationships" : [ {
+              "description" : "Зберігає спостереження, аномалії, прогнози й попередження; читає параметри джерел",
+              "destinationId" : "104",
+              "id" : "106",
+              "linkedRelationshipId" : "52",
+              "sourceId" : "101",
+              "technology" : "SQL/TCP"
+            } ],
+            "tags" : "Container Instance"
+          } ],
+          "description" : "Один екземпляр, щоб завдання розкладу не дублювалися",
+          "environment" : "Production",
+          "id" : "100",
+          "instances" : "1",
+          "name" : "Docker-контейнер forestfire-worker",
+          "properties" : {
+            "structurizr.dsl.identifier" : "bc92ccaf-fcf9-415e-a506-9b2989a035f4"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "python:3.12-slim"
+        } ],
+        "description" : "Віртуальна машина для серверних контейнерів і проксі",
+        "environment" : "Production",
+        "id" : "95",
+        "infrastructureNodes" : [ {
+          "description" : "Завершує TLS, роздає статичні файли SPA, маршрутизує /api",
+          "environment" : "Production",
+          "id" : "96",
+          "name" : "Зворотний проксі",
+          "properties" : {
+            "structurizr.dsl.identifier" : "proxy"
+          },
+          "relationships" : [ {
+            "description" : "Передає запити /api",
+            "destinationId" : "98",
+            "id" : "108",
+            "sourceId" : "96",
+            "tags" : "Relationship",
+            "technology" : "HTTP, порт 8000"
+          } ],
+          "tags" : "Element,Infrastructure Node",
+          "technology" : "nginx"
+        } ],
+        "instances" : "1",
+        "name" : "Сервер застосунків",
+        "properties" : {
+          "structurizr.dsl.identifier" : "153d4703-c6a1-4a91-ac62-cea7c4f6bd8f"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Ubuntu Server 24.04 LTS, Docker Engine"
+      }, {
+        "children" : [ {
+          "containerInstances" : [ {
+            "containerId" : "35",
+            "environment" : "Production",
+            "id" : "104",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "dbInst"
+            },
+            "tags" : "Container Instance"
+          } ],
+          "description" : "Схема mydb (ЛР № 4)",
+          "environment" : "Production",
+          "id" : "103",
+          "instances" : "1",
+          "name" : "СУБД",
+          "properties" : {
+            "structurizr.dsl.identifier" : "91e81f1c-f2cf-4973-88c5-352448e29acb"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "MySQL Server 8.4 LTS"
+        } ],
+        "description" : "Окрема віртуальна машина з щоденним резервним копіюванням",
+        "environment" : "Production",
+        "id" : "102",
+        "instances" : "1",
+        "name" : "Сервер бази даних",
+        "properties" : {
+          "structurizr.dsl.identifier" : "4e207868-2d0d-4b7f-ab6b-6af7d5c2bb9f"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Ubuntu Server 24.04 LTS"
+      } ],
+      "description" : "Сервери організації в захищеній мережі",
+      "environment" : "Production",
+      "id" : "94",
+      "instances" : "1",
+      "name" : "Серверна інфраструктура лісового господарства",
+      "properties" : {
+        "structurizr.dsl.identifier" : "3123a591-edab-48da-916b-d8522a2d9fe8"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "Захищена мережа організації"
+    } ],
+    "people" : [ {
+      "description" : "Контролює ризик і аномалії на карті, отримує попередження, створює події перевірки (UC-01, UC-05…UC-08)",
+      "id" : "1",
+      "name" : "Оператор моніторингу",
+      "properties" : {
+        "structurizr.dsl.identifier" : "operator"
+      },
+      "relationships" : [ {
+        "description" : "Переглядає карту ризику й аномалій, отримує попередження, створює події перевірки",
+        "destinationId" : "10",
+        "id" : "36",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Переглядає карту й попередження, створює події перевірки",
+        "destinationId" : "11",
+        "id" : "45",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Переглядає призначені перевірки та реєструє результати обстеження закріплених територій (UC-01, UC-05, UC-09…UC-11)",
+      "id" : "2",
+      "name" : "Лісник",
+      "properties" : {
+        "structurizr.dsl.identifier" : "forester"
+      },
+      "relationships" : [ {
+        "description" : "Переглядає призначені перевірки й реєструє їх результати",
+        "destinationId" : "10",
+        "id" : "37",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Переглядає перевірки й подає результати",
+        "destinationId" : "11",
+        "id" : "46",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Аналізує історію прогнозів пожежного ризику та результатів перевірок за територією й періодом (UC-01, UC-05, UC-12)",
+      "id" : "3",
+      "name" : "Еколог-аналітик",
+      "properties" : {
+        "structurizr.dsl.identifier" : "analyst"
+      },
+      "relationships" : [ {
+        "description" : "Переглядає історію прогнозів і результатів перевірок",
+        "destinationId" : "10",
+        "id" : "38",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Переглядає історію за територією й періодом",
+        "destinationId" : "11",
+        "id" : "47",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Керує обліковими записами й ролями, підключеннями до джерел даних і довідником територій (UC-01, UC-05, UC-13…UC-15)",
+      "id" : "4",
+      "name" : "Адміністратор",
+      "properties" : {
+        "structurizr.dsl.identifier" : "admin"
+      },
+      "relationships" : [ {
+        "description" : "Керує користувачами, джерелами даних і довідником територій",
+        "destinationId" : "10",
+        "id" : "39",
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Адмініструє користувачів, джерела й території",
+        "destinationId" : "11",
+        "id" : "48",
+        "sourceId" : "4",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "Надає метеорологічні показники за координатами: температуру, вологість, швидкість вітру, опади (ES-01)",
+      "documentation" : { },
+      "id" : "5",
+      "name" : "NASA POWER",
+      "properties" : {
+        "structurizr.dsl.identifier" : "power"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Надає супутникові дані про теплові аномалії та активні осередки пожеж (ES-02)",
+      "documentation" : { },
+      "id" : "6",
+      "name" : "NASA FIRMS",
+      "properties" : {
+        "structurizr.dsl.identifier" : "firms"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Надає архівні метеорологічні дані за попередні періоди для прогнозування ризику (актор UC-04)",
+      "documentation" : { },
+      "id" : "7",
+      "name" : "Джерело історичних даних",
+      "properties" : {
+        "structurizr.dsl.identifier" : "hist"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Доставляє попередження оператору моніторингу та іншим користувачам електронною поштою (канал «email» таблиці AlertRecipient)",
+      "documentation" : { },
+      "id" : "8",
+      "name" : "Поштовий сервіс",
+      "properties" : {
+        "structurizr.dsl.identifier" : "mail"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Надає базові шари (тайли) карти для відображення територій",
+      "documentation" : { },
+      "id" : "9",
+      "name" : "Картографічний сервіс OpenStreetMap",
+      "properties" : {
+        "structurizr.dsl.identifier" : "maps"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "containers" : [ {
+        "description" : "Інтерфейс для всіх ролей: карта ризику й аномалій, попередження, події перевірки, реєстрація результатів, історія, адміністрування",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "Веб-застосунок",
+        "properties" : {
+          "structurizr.dsl.identifier" : "web"
+        },
+        "relationships" : [ {
+          "description" : "Викликає REST API з токеном сесії",
+          "destinationId" : "12",
+          "id" : "49",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Завантажує тайли базової карти",
+          "destinationId" : "9",
+          "id" : "50",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Надсилає запити з токеном сесії",
+          "destinationId" : "13",
+          "id" : "57",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container,Browser",
+        "technology" : "TypeScript, React, Leaflet (SPA)"
+      }, {
+        "components" : [ {
+          "description" : "Обробляє вхід (UC-01), перевіряє токен сесії й роль для кожного запиту (QR-03, CON-01)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "13",
+          "name" : "Автентифікація та контроль доступу",
+          "properties" : {
+            "structurizr.dsl.identifier" : "apiAuth"
+          },
+          "relationships" : [ {
+            "description" : "Передає дозволений запит",
+            "destinationId" : "14",
+            "id" : "58",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає дозволений запит",
+            "destinationId" : "15",
+            "id" : "59",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає дозволений запит",
+            "destinationId" : "16",
+            "id" : "60",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає запит адміністратора",
+            "destinationId" : "17",
+            "id" : "61",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Перевіряє облікові дані й сесію",
+            "destinationId" : "23",
+            "id" : "62",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI dependency"
+        }, {
+          "description" : "Запити карти, теплових аномалій і попереджень (UC-05…UC-07)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "14",
+          "name" : "Контролер моніторингу",
+          "properties" : {
+            "structurizr.dsl.identifier" : "monitoringCtl"
+          },
+          "relationships" : [ {
+            "description" : "Запитує дані карти й попередження",
+            "destinationId" : "18",
+            "id" : "63",
+            "sourceId" : "14",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI router"
+        }, {
+          "description" : "Створення подій перевірки, перегляд призначених перевірок, приймання результатів (UC-08…UC-10)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "15",
+          "name" : "Контролер перевірок",
+          "properties" : {
+            "structurizr.dsl.identifier" : "inspectionCtl"
+          },
+          "relationships" : [ {
+            "description" : "Створює подію або отримує призначені перевірки",
+            "destinationId" : "19",
+            "id" : "64",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає результат перевірки",
+            "destinationId" : "20",
+            "id" : "65",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI router"
+        }, {
+          "description" : "Запити історії прогнозів і перевірок за територією та періодом (UC-12)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "16",
+          "name" : "Контролер історії",
+          "properties" : {
+            "structurizr.dsl.identifier" : "historyCtl"
+          },
+          "relationships" : [ {
+            "description" : "Запитує історію",
+            "destinationId" : "21",
+            "id" : "66",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI router"
+        }, {
+          "description" : "Користувачі й ролі, джерела даних, довідник територій (UC-13…UC-15)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "17",
+          "name" : "Контролер адміністрування",
+          "properties" : {
+            "structurizr.dsl.identifier" : "adminCtl"
+          },
+          "relationships" : [ {
+            "description" : "Передає адміністративну дію",
+            "destinationId" : "22",
+            "id" : "67",
+            "sourceId" : "17",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI router"
+        }, {
+          "description" : "Збирає території, останні прогнози, аномалії й час останнього оновлення для карти (QR-01, QR-07)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "18",
+          "name" : "Сервіс моніторингу",
+          "properties" : {
+            "structurizr.dsl.identifier" : "monitoringSvc"
+          },
+          "relationships" : [ {
+            "description" : "Читає території, прогнози, аномалії, час оновлення",
+            "destinationId" : "23",
+            "id" : "68",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Створює подію перевірки й призначає лісника, повертає призначені перевірки (UC-08, UC-09)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "19",
+          "name" : "Керування перевірками",
+          "properties" : {
+            "structurizr.dsl.identifier" : "inspectionMgr"
+          },
+          "relationships" : [ {
+            "description" : "Зберігає подію, читає призначені перевірки",
+            "destinationId" : "23",
+            "id" : "69",
+            "sourceId" : "19",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Перевіряє повноту даних, право лісника й стан завдання (UC-11), створює результат і завершує завдання (UC-10)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "20",
+          "name" : "Керування реєстрацією результату",
+          "properties" : {
+            "structurizr.dsl.identifier" : "resultMgr"
+          },
+          "relationships" : [ {
+            "description" : "Знаходить завдання, зберігає результат і статус",
+            "destinationId" : "23",
+            "id" : "70",
+            "sourceId" : "20",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Вибирає історію прогнозів і результатів перевірок за період (UC-12)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "21",
+          "name" : "Сервіс історії",
+          "properties" : {
+            "structurizr.dsl.identifier" : "historySvc"
+          },
+          "relationships" : [ {
+            "description" : "Читає історію прогнозів і перевірок",
+            "destinationId" : "23",
+            "id" : "71",
+            "sourceId" : "21",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Керує обліковими записами, ролями, параметрами джерел (DataSource) і територіями (UC-13…UC-15, QR-06)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "22",
+          "name" : "Сервіс адміністрування",
+          "properties" : {
+            "structurizr.dsl.identifier" : "adminSvc"
+          },
+          "relationships" : [ {
+            "description" : "Зберігає користувачів, джерела й території",
+            "destinationId" : "23",
+            "id" : "72",
+            "sourceId" : "22",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Реалізують ІРепозиторійЗавдань та репозиторії користувачів, сесій, територій, прогнозів, попереджень і журналу аудиту (патерн Repository)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "23",
+          "name" : "Репозиторії MySQL (API)",
+          "properties" : {
+            "structurizr.dsl.identifier" : "apiRepos"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує дані",
+            "destinationId" : "35",
+            "id" : "73",
+            "sourceId" : "23",
+            "tags" : "Relationship",
+            "technology" : "SQL/TCP"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "SQLAlchemy 2"
+        } ],
+        "description" : "Автентифікація й рольовий доступ, логіка інтерактивних прецедентів UC-01, UC-05…UC-15, дані карти з часом останнього оновлення",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "ForestFire API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "api"
+        },
+        "relationships" : [ {
+          "description" : "Читає й записує дані прецедентів, сесії та журнал аудиту",
+          "destinationId" : "35",
+          "id" : "51",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python 3.12, FastAPI"
+      }, {
+        "components" : [ {
+          "description" : "Запускає за розкладом імпорт даних, прогнозування й формування попереджень (клас ПланувальникОновлення)",
+          "documentation" : { },
+          "group" : "Шар запуску",
+          "id" : "25",
+          "name" : "Планувальник оновлення",
+          "properties" : {
+            "structurizr.dsl.identifier" : "scheduler"
+          },
+          "relationships" : [ {
+            "description" : "Викликає оновитиАномалії(територія)",
+            "destinationId" : "26",
+            "id" : "74",
+            "sourceId" : "25",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Запускає імпорт метеоданих",
+            "destinationId" : "27",
+            "id" : "75",
+            "sourceId" : "25",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Запускає прогнозування",
+            "destinationId" : "28",
+            "id" : "76",
+            "sourceId" : "25",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "APScheduler"
+        }, {
+          "description" : "UC-03: отримує аномалії через порт ІДжерелоСупутниковихДаних, зберігає їх і фіксує час успішного оновлення (QR-02)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "26",
+          "name" : "Керування імпортом аномалій",
+          "properties" : {
+            "structurizr.dsl.identifier" : "anomalyImport"
+          },
+          "relationships" : [ {
+            "description" : "Запитує аномалії через ІДжерелоСупутниковихДаних",
+            "destinationId" : "31",
+            "id" : "77",
+            "sourceId" : "26",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Зберігає аномалії й фіксує час оновлення",
+            "destinationId" : "30",
+            "id" : "78",
+            "sourceId" : "26",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає нові аномалії",
+            "destinationId" : "29",
+            "id" : "79",
+            "sourceId" : "26",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "UC-02: отримує метеопоказники для контрольованих територій і зберігає спостереження",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "27",
+          "name" : "Керування імпортом метеоданих",
+          "properties" : {
+            "structurizr.dsl.identifier" : "weatherImport"
+          },
+          "relationships" : [ {
+            "description" : "Запитує метеопоказники",
+            "destinationId" : "32",
+            "id" : "80",
+            "sourceId" : "27",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Зберігає спостереження й час оновлення",
+            "destinationId" : "30",
+            "id" : "81",
+            "sourceId" : "27",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "UC-04: обчислює оцінку ризику 0…100 за метео- та історичними даними й зберігає прогноз",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "28",
+          "name" : "Сервіс прогнозування ризику",
+          "properties" : {
+            "structurizr.dsl.identifier" : "forecastSvc"
+          },
+          "relationships" : [ {
+            "description" : "Отримує архівні метеодані",
+            "destinationId" : "33",
+            "id" : "82",
+            "sourceId" : "28",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Читає спостереження, зберігає прогнози",
+            "destinationId" : "30",
+            "id" : "83",
+            "sourceId" : "28",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає нові прогнози",
+            "destinationId" : "29",
+            "id" : "84",
+            "sourceId" : "28",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль, pandas"
+        }, {
+          "description" : "UC-07: формує попередження за критерієм ризику або тепловою аномалією, створює записи доставки",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "29",
+          "name" : "Сервіс попереджень",
+          "properties" : {
+            "structurizr.dsl.identifier" : "alertSvc"
+          },
+          "relationships" : [ {
+            "description" : "Зберігає попередження й записи доставки",
+            "destinationId" : "30",
+            "id" : "85",
+            "sourceId" : "29",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає попередження для каналу email",
+            "destinationId" : "34",
+            "id" : "86",
+            "sourceId" : "29",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Реалізують ІРепозиторійАномалій і репозиторії спостережень, прогнозів, попереджень та джерел даних (патерн Repository)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "30",
+          "name" : "Репозиторії MySQL (збір даних)",
+          "properties" : {
+            "structurizr.dsl.identifier" : "workerRepos"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує дані",
+            "destinationId" : "35",
+            "id" : "87",
+            "sourceId" : "30",
+            "tags" : "Relationship",
+            "technology" : "SQL/TCP"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "SQLAlchemy 2"
+        }, {
+          "description" : "Реалізує ІДжерелоСупутниковихДаних: запит, перевірка формату, перетворення на ТепловаАномалія; винятки ДжерелоНедоступне, ПомилкаФормату (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "31",
+          "name" : "Адаптер NASA FIRMS",
+          "properties" : {
+            "structurizr.dsl.identifier" : "firmsAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Надсилає запит області й періоду",
+            "destinationId" : "6",
+            "id" : "88",
+            "sourceId" : "31",
+            "tags" : "Relationship",
+            "technology" : "CSV/HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python, httpx"
+        }, {
+          "description" : "Реалізує порт джерела метеоданих: запит за координатами й перетворення на МетеорологічнеСпостереження (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "32",
+          "name" : "Адаптер NASA POWER",
+          "properties" : {
+            "structurizr.dsl.identifier" : "powerAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Надсилає запит за координатами",
+            "destinationId" : "5",
+            "id" : "89",
+            "sourceId" : "32",
+            "tags" : "Relationship",
+            "technology" : "JSON/HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python, httpx"
+        }, {
+          "description" : "Реалізує порт архівних метеоданих для прогнозування (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "33",
+          "name" : "Адаптер джерела історичних даних",
+          "properties" : {
+            "structurizr.dsl.identifier" : "histAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Надсилає запит архівних даних",
+            "destinationId" : "7",
+            "id" : "90",
+            "sourceId" : "33",
+            "tags" : "Relationship",
+            "technology" : "JSON/HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python, httpx"
+        }, {
+          "description" : "Реалізує порт надсилання попередження електронною поштою (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "34",
+          "name" : "Адаптер поштового сервісу",
+          "properties" : {
+            "structurizr.dsl.identifier" : "mailAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Надсилає лист",
+            "destinationId" : "8",
+            "id" : "91",
+            "sourceId" : "34",
+            "tags" : "Relationship",
+            "technology" : "SMTP/TLS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python, smtplib"
+        } ],
+        "description" : "За розкладом отримує метеодані й теплові аномалії, формує прогнози пожежного ризику та попередження, надсилає email (UC-02…UC-04, UC-07)",
+        "documentation" : { },
+        "id" : "24",
+        "name" : "Сервіс збору даних і прогнозування",
+        "properties" : {
+          "structurizr.dsl.identifier" : "worker"
+        },
+        "relationships" : [ {
+          "description" : "Зберігає спостереження, аномалії, прогнози й попередження; читає параметри джерел",
+          "destinationId" : "35",
+          "id" : "52",
+          "sourceId" : "24",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Запитує метеопоказники за координатами",
+          "destinationId" : "5",
+          "id" : "53",
+          "sourceId" : "24",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Запитує теплові аномалії для області й періоду",
+          "destinationId" : "6",
+          "id" : "54",
+          "sourceId" : "24",
+          "tags" : "Relationship",
+          "technology" : "CSV/HTTPS"
+        }, {
+          "description" : "Запитує архівні метеодані",
+          "destinationId" : "7",
+          "id" : "55",
+          "sourceId" : "24",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Надсилає листи з попередженнями",
+          "destinationId" : "8",
+          "id" : "56",
+          "sourceId" : "24",
+          "tags" : "Relationship",
+          "technology" : "SMTP/TLS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python 3.12, APScheduler (фоновий процес)"
+      }, {
+        "description" : "Схема mydb ЛР № 4 (13 таблиць): користувачі й сесії, території, джерела, метеодані, аномалії, прогнози, попередження, перевірки, аудит",
+        "documentation" : { },
+        "id" : "35",
+        "name" : "База даних ForestFire (mydb)",
+        "properties" : {
+          "structurizr.dsl.identifier" : "db"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "MySQL Server 8.4"
+      } ],
+      "description" : "Моніторинг лісових територій, прогнозування пожежного ризику, попередження, організація перевірок та історія результатів",
+      "documentation" : {
+        "decisions" : [ {
+          "content" : "# 1. Архітектурний стиль: клієнт-сервер із модульним монолітом\n\nDate: 2026-12-17\n\n## Status\n\nAccepted\n\n## Context\n\nForestFire Monitor має один домен (моніторинг пожежної небезпеки лісових територій) і чотири ролі користувачів з різними правами (CON-01, QR-03). Інтерфейс потрібен в браузері для оператора моніторингу, лісника, еколога-аналітика та адміністратора (FR-05…FR-15). Дані зберігаються в одній реляційній схемі `mydb` (ЛР № 4, MySQL Server 8.4). Реєстрація результату перевірки має змінювати результат і статус завдання разом (UC-10, виняток 4а ЛР № 7). Навантаження невелике: до 50 одночасних користувачів (QR-01). Вимог щодо незалежного масштабування чи незалежного розгортання окремих функцій у ЛР № 1 немає.\n\n## Decision\n\nСтиль «клієнт-сервер»: односторінковий веб-застосунок у браузері та серверна частина, побудована як модульний моноліт з одною базою даних. Модулі виділено за функціональними блоками A1–A8 (ЛР № 2): доступ, моніторинг, перевірки, історія, адміністрування, збір даних і прогнозування. Серверний код розгортається двома процесами (контейнерами C4): ForestFire API для інтерактивних запитів і Сервіс збору даних і прогнозування для фонових завдань за розкладом (див. ADR-02). Обидва контейнери працюють з однією базою даних.\n\n## Alternatives\n\n1. Мікросервіси (окремі сервіси імпорту, прогнозування, попереджень, перевірок із власними БД). Відхилено: жодна вимога QR/CON не потребує незалежного масштабування чи розгортання; збереження результату й статусу завдання вимагало б розподіленої транзакції; ускладнюються розгортання й моніторинг.\n2. Серверний MVC із генерацією HTML-сторінок. Прийнятний, але відхилено: карта з рівнями ризику й аномаліями (FR-05…FR-07, QR-04) потребує інтерактивного клієнта; окремий REST API простіше тестувати.\n\n## Consequences\n\nОдна транзакція для реєстрації результату (UC-10). Одна схема БД, узгоджена з ЛР № 4. Масштабується лише весь API. Межі модулів і шари (ADR-03) дають змогу пізніше виокремити сервіс, якщо з'явиться відповідна вимога.\n",
+          "date" : "2026-12-16T22:00:00Z",
+          "format" : "Markdown",
+          "id" : "1",
+          "status" : "Accepted",
+          "title" : "Архітектурний стиль: клієнт-сервер із модульним монолітом"
+        }, {
+          "content" : "# 2. Окремий фоновий контейнер для збору даних, прогнозування й попереджень\n\nDate: 2026-12-17\n\n## Status\n\nAccepted\n\n## Context\n\nМетеодані (NASA POWER) і теплові аномалії (NASA FIRMS) отримуються за розкладом, а не за запитом користувача (UC-02, UC-03; клас ПланувальникОновлення ЛР № 7). Запити до зовнішніх джерел можуть тривати довго або завершуватися тайм-аутом. Проте карта має відкриватися не довше ніж за 3 с для 95 % запитів при 50 користувачах (QR-01), а недоступність джерела не повинна зупиняти роботу системи: показуються останні успішно отримані дані й час їх оновлення (QR-02, QR-07). Прогнозування (UC-04) і формування попереджень (UC-07) запускаються після надходження нових даних.\n\n## Decision\n\nІмпорт даних, прогнозування ризику, формування попереджень і надсилання email винесено в окремий контейнер «Сервіс збору даних і прогнозування» (Python, APScheduler). Він працює з тією самою базою даних. Взаємодія з API відбувається через БД: сервіс записує спостереження, аномалії, прогнози, попередження та час останнього успішного оновлення (таблиця SourceTerritoryUpdate), а API лише читає ці дані для карти. Брокер повідомлень не використовується.\n\n## Alternatives\n\n1. Планувальник усередині процесу API. Відхилено: тривалі запити до NASA й обчислення прогнозу конкурують із запитами карти (QR-01), а збій імпорту може вплинути на інтерактивну частину.\n2. Черга або брокер повідомлень (RabbitMQ, Redis) між API та обробником. Відхилено: немає вимоги до асинхронної обробки запитів користувачів; усі фонові завдання запускаються за розкладом, а для обміну даними достатньо БД.\n\n## Consequences\n\nІнтерактивні запити не залежать від тривалості імпорту (QR-01). Недоступність NASA FIRMS чи NASA POWER не змінює раніше збережені дані й час їх оновлення (QR-02). З'являється ще один контейнер для розгортання й моніторингу. Дані на карті оновлюються з періодичністю розкладу (TBD-04 ЛР № 1).\n",
+          "date" : "2026-12-16T22:00:00Z",
+          "format" : "Markdown",
+          "id" : "2",
+          "status" : "Accepted",
+          "title" : "Окремий фоновий контейнер для збору даних, прогнозування й попереджень"
+        }, {
+          "content" : "# 3. Шари з портами й адаптерами всередині серверних контейнерів\n\nDate: 2026-12-17\n\n## Status\n\nAccepted\n\n## Context\n\nУ ЛР № 7 запроваджено патерни Repository (ІРепозиторійЗавдань, ІРепозиторійАномалій) і Adapter (ІДжерелоСупутниковихДаних, АдаптерNASAFIRMS). Система має коректно обробляти відповіді й передбачені помилки кожного зовнішнього джерела (QR-05). Параметри підключення до джерел мають змінюватися без зміни коду (QR-06). Система не змінює первинні дані у зовнішніх джерелах (CON-03) і звертається до них лише через надані постачальниками інтерфейси (CON-02).\n\n## Decision\n\nКод ForestFire API та Сервісу збору даних і прогнозування поділено на шари, які видно як групи на діаграмах компонентів: шар представлення (або запуску), шар застосунку й домену та шар інфраструктури. Логіка прецедентів залежить лише від інтерфейсів-портів. До бази даних звертаються тільки компоненти «Репозиторії MySQL», а до NASA FIRMS, NASA POWER, джерела історичних даних і поштового сервісу звертаються тільки відповідні адаптери. Адаптери виконують лише запити читання (CON-03) і беруть адресу та параметри з таблиці DataSource (QR-06).\n\n## Alternatives\n\n1. Прямий доступ сервісів до ORM і HTTP-клієнтів. Відхилено: логіка залежить від формату відповіді NASA і схеми БД, тому її не можна тестувати без них (QR-05).\n2. «Товсті» контролери FastAPI. Відхилено: змішуються обробка HTTP і логіка прецедентів.\n\n## Consequences\n\nЗміна формату чи заміна джерела змінює лише адаптер (QR-05). Логіку тестують із підставними репозиторіями й адаптерами. Більше інтерфейсів і класів-перетворювачів.\n",
+          "date" : "2026-12-16T22:00:00Z",
+          "format" : "Markdown",
+          "id" : "3",
+          "status" : "Accepted",
+          "title" : "Шари з портами й адаптерами всередині серверних контейнерів"
+        }, {
+          "content" : "# 4. Вибір технологій контейнерів\n\nDate: 2026-12-17\n\n## Status\n\nAccepted\n\n## Context\n\nСхему бази даних спроєктовано й розгорнуто в MySQL Workbench на MySQL Server 8.4 (ЛР № 4, 13 таблиць після уточнення в ЛР № 7). Інтерфейс має показувати території, рівні ризику й теплові аномалії на карті (FR-05…FR-07) і бути зрозумілим без інструкції (QR-04). Серверна частина працює з JSON/CSV відповідями NASA та обчислює прогноз ризику за метеоданими (FR-04).\n\n## Decision\n\nБаза даних: MySQL Server 8.4 (схема ЛР № 4). Серверна частина: Python 3.12, FastAPI для API та APScheduler для фонових завдань, доступ до БД через SQLAlchemy 2, HTTP-клієнт httpx. Клієнт: TypeScript, React, бібліотека карт Leaflet з тайлами OpenStreetMap. Розгортання: Docker Engine на сервері Ubuntu Server 24.04 LTS і зворотний проксі nginx з TLS.\n\n## Alternatives\n\n1. PostgreSQL з PostGIS. Відхилено: схема вже реалізована в MySQL (ЛР № 4), а складних просторових запитів вимоги не містять.\n2. Java (Spring Boot) для серверної частини. Прийнятна, але відхилено: для обробки даних і прогнозування в Python є готові бібліотеки (pandas), а одна мова для API і фонового сервісу спрощує модульний моноліт.\n\n## Consequences\n\nСхема ЛР № 4 використовується без змін. Код API та фонового сервісу пишеться однією мовою й може мати спільні доменні модулі. Тайли карти залежать від зовнішнього сервісу OpenStreetMap.\n",
+          "date" : "2026-12-16T22:00:00Z",
+          "format" : "Markdown",
+          "id" : "4",
+          "status" : "Accepted",
+          "title" : "Вибір технологій контейнерів"
+        } ],
+        "sections" : [ {
+          "content" : "## Огляд архітектури ForestFire Monitor\n\nForestFire Monitor — інформаційна система моніторингу лісових територій та прогнозування ризику виникнення пожеж на основі метеорологічних та історичних даних (ЛР № 1).\n\nАрхітектурний стиль системи — клієнт-сервер із модульним монолітом (ADR-01). Збір даних, прогнозування й попередження виконує окремий фоновий контейнер (ADR-02). Усередині серверних контейнерів застосовано шари з портами й адаптерами (ADR-03).\n\n### Трасування «вимога → рішення → елемент архітектури»\n\n| Вимога | Рішення | Елемент (діаграма) |\n|---|---|---|\n| QR-01 Карта ≤ 3 с для 95 % запитів, 50 користувачів | Фоновий імпорт і прогнозування винесено з API; карта читає готові дані з БД | Сервіс збору даних і прогнозування, ForestFire API, Сервіс моніторингу |\n| QR-02 Недоступність джерела: зберегти останні дані й час оновлення | Адаптери повертають винятки ДжерелоНедоступне/ПомилкаФормату, час фіксується лише після успішного оновлення | Адаптер NASA FIRMS, Керування імпортом аномалій, таблиця SourceTerritoryUpdate |\n| QR-03, CON-01 Рольовий доступ | Перевірка токена сесії й ролі на вході API | Автентифікація та контроль доступу, таблиці User, UserSession |\n| QR-04 Зрозуміла карта | Інтерактивний SPA з картою | Веб-застосунок (React, Leaflet) |\n| QR-05 Обробка відповідей і помилок зовнішніх джерел | Окремий адаптер для кожного джерела (ADR-03) | Адаптери NASA FIRMS, NASA POWER, історичних даних |\n| QR-06 Параметри джерел без зміни коду | Адаптери читають параметри з таблиці DataSource, адміністратор змінює їх через UC-14 | Сервіс адміністрування, Репозиторії MySQL |\n| QR-07 Час останнього оновлення для кожного результату | API повертає last_successful_update разом із даними карти | Сервіс моніторингу, База даних |\n| CON-02 Доступ через інтерфейси постачальників | Адаптери використовують публічні API NASA через HTTPS | Адаптери (ADR-03) |\n| CON-03 Не змінювати первинні дані джерел | Адаптери виконують лише запити читання | Адаптери (ADR-03) |\n",
+          "filename" : "\\01-overview.md",
+          "format" : "Markdown",
+          "order" : 1,
+          "title" : ""
+        } ]
+      },
+      "id" : "10",
+      "name" : "ForestFire Monitor",
+      "properties" : {
+        "structurizr.dsl.identifier" : "ffm"
+      },
+      "relationships" : [ {
+        "description" : "Отримує метеорологічні дані для контрольованих територій",
+        "destinationId" : "5",
+        "id" : "40",
+        "sourceId" : "10",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Отримує дані про теплові аномалії",
+        "destinationId" : "6",
+        "id" : "41",
+        "sourceId" : "10",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Отримує архівні метеодані для прогнозування",
+        "destinationId" : "7",
+        "id" : "42",
+        "sourceId" : "10",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Надсилає попередження електронною поштою",
+        "destinationId" : "8",
+        "id" : "43",
+        "sourceId" : "10",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Отримує базові шари карти",
+        "destinationId" : "9",
+        "id" : "44",
+        "sourceId" : "10",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "ForestFire Monitor",
+  "properties" : {
+    "structurizr.inspection.error" : "38",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "componentViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "containerId" : "24",
+      "description" : "Рівень 3. Діаграма компонентів контейнера «Сервіс збору даних і прогнозування»",
+      "elements" : [ {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "25",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "26",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "27",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "28",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "29",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "30",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "31",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "32",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "33",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "34",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "35",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "ComponentsWorker",
+      "name" : "Component View: ForestFire Monitor - Сервіс збору даних і прогнозування",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "74"
+      }, {
+        "id" : "75"
+      }, {
+        "id" : "76"
+      }, {
+        "id" : "77"
+      }, {
+        "id" : "78"
+      }, {
+        "id" : "79"
+      }, {
+        "id" : "80"
+      }, {
+        "id" : "81"
+      }, {
+        "id" : "82"
+      }, {
+        "id" : "83"
+      }, {
+        "id" : "84"
+      }, {
+        "id" : "85"
+      }, {
+        "id" : "86"
+      }, {
+        "id" : "87"
+      }, {
+        "id" : "88"
+      }, {
+        "id" : "89"
+      }, {
+        "id" : "90"
+      }, {
+        "id" : "91"
+      } ]
+    }, {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "containerId" : "12",
+      "description" : "Рівень 3. Діаграма компонентів контейнера «ForestFire API»",
+      "elements" : [ {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "13",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "15",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "16",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "18",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "19",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "20",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "21",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "22",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "35",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "ComponentsAPI",
+      "name" : "Component View: ForestFire Monitor - ForestFire API",
+      "order" : 4,
+      "relationships" : [ {
+        "id" : "57"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "59"
+      }, {
+        "id" : "60"
+      }, {
+        "id" : "61"
+      }, {
+        "id" : "62"
+      }, {
+        "id" : "63"
+      }, {
+        "id" : "64"
+      }, {
+        "id" : "65"
+      }, {
+        "id" : "66"
+      }, {
+        "id" : "67"
+      }, {
+        "id" : "68"
+      }, {
+        "id" : "69"
+      }, {
+        "id" : "70"
+      }, {
+        "id" : "71"
+      }, {
+        "id" : "72"
+      }, {
+        "id" : "73"
+      } ]
+    } ],
+    "configuration" : {
+      "styles" : {
+        "elements" : [ {
+          "shape" : "WebBrowser",
+          "tag" : "Browser"
+        }, {
+          "background" : "#b7d6f4",
+          "color" : "#000000",
+          "tag" : "Component"
+        }, {
+          "background" : "#438dd5",
+          "tag" : "Container"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "color" : "#000000",
+          "tag" : "Deployment Node"
+        }, {
+          "color" : "#ffffff",
+          "tag" : "Element"
+        }, {
+          "background" : "#8b8b8b",
+          "tag" : "External"
+        }, {
+          "background" : "#e5e5e5",
+          "color" : "#000000",
+          "tag" : "Infrastructure Node"
+        }, {
+          "background" : "#08427b",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "background" : "#1168bd",
+          "tag" : "Software System"
+        } ],
+        "relationships" : [ {
+          "style" : "Dashed",
+          "tag" : "Relationship"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Рівень 2. Діаграма контейнерів ForestFire Monitor",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "35",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: ForestFire Monitor",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "45"
+      }, {
+        "id" : "46"
+      }, {
+        "id" : "47"
+      }, {
+        "id" : "48"
+      }, {
+        "id" : "49"
+      }, {
+        "id" : "50"
+      }, {
+        "id" : "51"
+      }, {
+        "id" : "52"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "54"
+      }, {
+        "id" : "55"
+      }, {
+        "id" : "56"
+      } ],
+      "softwareSystemId" : "10"
+    } ],
+    "deploymentViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Діаграма розгортання ForestFire Monitor, середовище Production",
+      "elements" : [ {
+        "id" : "92",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "93",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "94",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "95",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "96",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "97",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "98",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "100",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "101",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "102",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "103",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "104",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "environment" : "Production",
+      "key" : "Deployment",
+      "name" : "Deployment View: ForestFire Monitor - Production",
+      "order" : 6,
+      "relationships" : [ {
+        "id" : "105"
+      }, {
+        "id" : "106"
+      }, {
+        "id" : "107"
+      }, {
+        "id" : "108"
+      } ],
+      "softwareSystemId" : "10"
+    } ],
+    "dynamicViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Динамічна діаграма UC-10 «Зареєструвати результат перевірки» (рівень контейнерів)",
+      "elementId" : "10",
+      "elements" : [ {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "35",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "UC10",
+      "name" : "Dynamic View: ForestFire Monitor",
+      "order" : 5,
+      "relationships" : [ {
+        "description" : "Заповнює й подає форму результату перевірки",
+        "id" : "46",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "Надсилає результат перевірки з токеном сесії",
+        "id" : "49",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "Перевіряє сесію та роль лісника",
+        "id" : "51",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "Читає завдання на перевірку за ідентифікатором",
+        "id" : "51",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "Зберігає результат і статус «завершена» в одній транзакції",
+        "id" : "51",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "Записує дію до журналу аудиту",
+        "id" : "51",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "Повертає підтвердження реєстрації або причину відмови",
+        "id" : "49",
+        "order" : "7",
+        "response" : true
+      } ]
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Рівень 1. Діаграма системного контексту ForestFire Monitor",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Context",
+      "name" : "System Context View: ForestFire Monitor",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "36"
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "38"
+      }, {
+        "id" : "39"
+      }, {
+        "id" : "40"
+      }, {
+        "id" : "41"
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "43"
+      }, {
+        "id" : "44"
+      } ],
+      "softwareSystemId" : "10"
+    } ]
+  }
+}
